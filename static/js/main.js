@@ -1,11 +1,25 @@
 (function(){
   "use strict";
 
-  /* ---------- Theme: all 41 CTPVerse Dashboard themes ---------- */
+  /* ---------- Theme: remembered in localStorage, restored on load ---------- */
   var themeSelect = document.getElementById('themeSelect');
+  var THEME_KEY = 'ctp-music-portal-theme';
+  function applyTheme(name){
+    document.documentElement.setAttribute('data-theme', name);
+    if(themeSelect) themeSelect.value = name;
+  }
   themeSelect.addEventListener('change', function(){
-    document.documentElement.setAttribute('data-theme', themeSelect.value);
+    applyTheme(themeSelect.value);
+    try{ localStorage.setItem(THEME_KEY, themeSelect.value); }catch(e){}
   });
+  themeSelect.addEventListener('input', function(){
+    applyTheme(themeSelect.value);
+    try{ localStorage.setItem(THEME_KEY, themeSelect.value); }catch(e){}
+  });
+  try{
+    var savedTheme = localStorage.getItem(THEME_KEY);
+    if(savedTheme) applyTheme(savedTheme);
+  }catch(e){}
 
   /* ---------- Width: Nuke / Full toggle button, left of the theme picker —
      the same control as the CTPVerse Dashboard: the button shows the
