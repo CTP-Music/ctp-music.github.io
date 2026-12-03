@@ -1,5 +1,13 @@
 # ctp-music.github.io
-CTP Music Community Portal — the public-facing community hub for CTP Music, connecting musicians, artists, creators, listeners, developers, and music communities through resources, discussions, projects, events, discovery, and collaboration.
+CTP Music site
+
+The public website of CTP Music, the public-facing community hub for CTP Music, connecting musicians, artists, creators, listeners, developers, and music communities through resources, discussions, projects, events, discovery, and collaboration.
+
+Live site: https://ctp-music.github.io/
+
+CTP Music is part of the CTPVerse, a network of sites built around Conscious Translational Physics (CTP). The site presents the CTP Music community hub: resources, discussions, projects, events, discovery, and collaboration for musicians, artists, creators, listeners, and developers.
+
+Part of the CTPVerse: https://ctpverse.github.io/
 
 ## CTPVerse sites
 
