@@ -996,6 +996,7 @@
       .signin-area .signin-btn{border:1px solid #8fb8ff; color:#dfe8ff; background:transparent; margin-right:8px}
       .signin-area .join-btn{border:1px solid #2563eb; background:#2563eb; color:#ffffff}
       .signin-area .signin-note{margin-top:6px; font-size:11px; color:#9fb4e8; text-shadow:none}
+      .signin-area .signin-note a{color:#dfe8ff; text-decoration:underline}
       .dot{width:9px; height:9px; border-radius:50%; background:#ff3b30; display:inline-block; box-shadow:0 0 6px #ff3b30}
       .dot.live{animation:pulse 1.6s ease-in-out infinite}
       @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
