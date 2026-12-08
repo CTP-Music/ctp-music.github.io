@@ -98,7 +98,7 @@
     if (start > slides.length - GLYPH_DOT_WINDOW) start = slides.length - GLYPH_DOT_WINDOW;
     return start;
   }
-  var glyphIdx = 0, timer = null;
+  var glyphIdx = 0, timer = null, glyphInView = false;
   /* Mobile delivery: non-active slides carry no src (data-src only) so the
      phone downloads just the visible glyph. Load a slide's files the moment
      it is about to be shown; <picture> picks the -800 file on phones. */
@@ -143,6 +143,7 @@
   function stop(){ if (timer){ clearInterval(timer); timer = null; } }
   function start(){
     stop();
+    if (!glyphInView) return;
     if (reduceMotion || slides.length < 2) return;
     timer = setInterval(function(){ showGlyph(randomGlyph(), false); }, 6000);
   }
@@ -150,6 +151,21 @@
   if (prevBtn) prevBtn.addEventListener('click', function(){ showGlyph(glyphIdx - 1, true); });
   if (nextBtn) nextBtn.addEventListener('click', function(){ showGlyph(glyphIdx + 1, true); });
   document.addEventListener('visibilitychange', function(){ if (document.hidden) { stop(); } else { start(); } });
-  showGlyph(Math.floor(Math.random() * slides.length), false);
-  start();
+  /* Mobile delivery: the viewer sits in the left column (below the fold on
+     phones) and auto-advances a ~50KB glyph every 6s, so the opening random
+     pick and the rotation only start once it nears the viewport. Manual
+     prev/next/dot clicks still work immediately — they load that slide. */
+  function beginGlyphs(){
+    if (glyphInView) return; glyphInView = true;
+    showGlyph(Math.floor(Math.random() * slides.length), false);
+    start();
+  }
+  if (window.IntersectionObserver){
+    var gio = new IntersectionObserver(function(es){
+      if (es[0] && es[0].isIntersecting){ gio.disconnect(); beginGlyphs(); }
+    }, { rootMargin: '400px' });
+    gio.observe(viewer);
+  } else {
+    beginGlyphs();
+  }
 })();

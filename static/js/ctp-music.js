@@ -191,13 +191,34 @@
   }
   if(prevBtn) prevBtn.addEventListener("click", function(){ loadStation(idx - 1); });
   if(nextBtn) nextBtn.addEventListener("click", function(){ loadStation(idx + 1); });
-  loadStation(idx);
-  /* Rebuild the player when the theme changes, so it keeps matching. */
+  /* Mobile delivery: the player module sits in the right column, below the
+     whole centre column on phones, so the laut.fm widget (a full third-party
+     page plus a reachability probe) only loads once it nears the viewport —
+     not on page load. No-IntersectionObserver browsers load it at once. */
+  var playerLoaded = false;
+  var origLoadStation = loadStation;
+  loadStation = function(i){ playerLoaded = true; origLoadStation(i); };
+  function beginPlayer(){
+    if(playerLoaded) return;
+    loadStation(idx);
+  }
+  var mod = document.getElementById("ctp-music");
+  if(mod && window.IntersectionObserver){
+    var pio = new IntersectionObserver(function(es){
+      if(es[0] && es[0].isIntersecting){ pio.disconnect(); beginPlayer(); }
+    }, { rootMargin: "400px" });
+    pio.observe(mod);
+  }else{
+    beginPlayer();
+  }
+  /* Rebuild the player when the theme changes, so it keeps matching —
+     but only once it has actually loaded; a theme change must not
+     trigger the first (deferred) load while it is still off-screen. */
   if(window.MutationObserver){
     var lastTheme = document.documentElement.getAttribute("data-theme");
     new MutationObserver(function(){
       var t = document.documentElement.getAttribute("data-theme");
-      if(t !== lastTheme){ lastTheme = t; var u = widgetURL(STATIONS[idx].id); loadFailed = false; frame.src = u; armWatchdog(); probePlayer(u); }
+      if(t !== lastTheme){ lastTheme = t; if(!playerLoaded) return; var u = widgetURL(STATIONS[idx].id); loadFailed = false; frame.src = u; armWatchdog(); probePlayer(u); }
     }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   }
 })();

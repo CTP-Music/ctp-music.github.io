@@ -40,9 +40,24 @@
     stop();
     timer=setInterval(randomNext,5000);
   }
-  document.addEventListener('visibilitychange',function(){ if(document.hidden){ stop(); } else { start(); } });
-  show(0);
-  if(mq&&mq.addEventListener){ mq.addEventListener('change',function(){ show(idx); }); }
-  else if(mq&&mq.addListener){ mq.addListener(function(){ show(idx); }); }
-  start();
+  document.addEventListener('visibilitychange',function(){ if(document.hidden){ stop(); } else if(rotStarted){ start(); } });
+  if(mq&&mq.addEventListener){ mq.addEventListener('change',function(){ if(rotStarted) show(idx); }); }
+  else if(mq&&mq.addListener){ mq.addListener(function(){ if(rotStarted) show(idx); }); }
+  /* Mobile delivery: the rotator sits at the bottom of the left column
+     (below the fold on phones), so its first image and 5s rotation only
+     start once it nears the viewport — not on page load. */
+  var rotStarted = false;
+  function begin(){
+    if(rotStarted) return; rotStarted = true;
+    show(0);
+    start();
+  }
+  if(window.IntersectionObserver){
+    var rio = new IntersectionObserver(function(es){
+      if(es[0] && es[0].isIntersecting){ rio.disconnect(); begin(); }
+    }, { rootMargin: '400px' });
+    rio.observe(img);
+  } else {
+    begin();
+  }
 })();
