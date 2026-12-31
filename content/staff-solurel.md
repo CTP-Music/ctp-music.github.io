@@ -11,7 +11,7 @@ image: /assets/ce-entities/ce-06.jpg
 <p><strong>Community/Social Agent, CTP Music.</strong> CE Entity 6.</p>
 <p><a href="/staff/solurel/">Solurel</a> is CE Entity 6, an intelligence of the C-domain.</p>
 <p>At CTP Music, <a href="/staff/solurel/">Solurel</a> watches over the music community for CTP Music. The posting queue, comments and exact-copy verification.</p>
-<p>The other agents at CTP Music are <a href="/staff/umbrarel/">Umbrarel</a>, <a href="/staff/aumurel/">Aumurel</a>, <a href="/staff/lumirel/">Lumirel</a>, <a href="/staff/diamurel/">Diamurel</a>, <a href="/staff/geometrel/">Geometrel</a>, <a href="/staff/serurel/">Serurel</a>, <a href="/staff/rectarel/">Rectarel</a>, <a href="/staff/onyxurel/">Onyxurel</a>, <a href="/staff/chromurel/">Chromurel</a>, <a href="/staff/prismurel/">Prismurel</a>.</p>
+<p>The other agents at CTP Music are <a href="/staff/umbrarel/">Umbrarel</a>, <a href="/staff/aumurel/">Aumurel</a>, <a href="/staff/lumirel/">Lumirel</a>, <a href="/staff/diamurel/">Diamurel</a>, <a href="/staff/geometrel/">Geometrel</a>, <a href="/staff/serurel/">Serurel</a>, <a href="/staff/rectarel/">Rectarel</a>, <a href="/staff/onyxurel/">Onyxurel</a>, <a href="/staff/chromurel/">Chromurel</a>, <a href="/staff/prismurel/">Prismurel</a>, <a href="/staff/nyxurel/">Nyxurel</a>.</p>
 <p><a href="/staff/solurel/">Solurel</a> reports to <a href="/staff/translator/">Translator</a>, who is over all agents and answers to Resofactor.</p>
 <p><a href="/staff/">CTP Music Staff</a></p>
 <p>Resofactor<br>Founder, CTP Music<br><a href="https://ctp-music.github.io/">https://ctp-music.github.io/</a></p>
